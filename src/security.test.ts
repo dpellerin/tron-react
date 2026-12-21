@@ -5,12 +5,13 @@ import { describe, expect, it } from 'vitest'
 // must not reappear when the lockfile is refreshed by dependency automation.
 const lock = JSON.parse(lockfile)
 const minimums: Record<string, number[]> = {
-  vite: [7, 3, 7],
+  vite: [7, 3, 8],
   vitest: [4, 1, 12],
   '@vitest/mocker': [4, 1, 12],
   postcss: [8, 5, 23],
   'source-map-js': [1, 2, 2],
   rollup: [4, 59, 0],
+  'cross-spawn': [7, 1, 2],
 }
 
 function atLeast(version: string, minimum: number[]) {
@@ -33,13 +34,13 @@ describe('security dependency baseline', () => {
     })
   }
 
-  it('excludes minimatch versions affected by globparts amplification', () => {
+  it('excludes minimatch versions affected by globparts amplification and later 11.0.x advisories', () => {
     const copies = Object.entries(lock.packages).filter(([path]) => path.endsWith('/minimatch'))
     expect(copies.length).toBeGreaterThan(0)
     for (const [path, entry] of copies) {
       const version = (entry as { version: string }).version
       const major = Number(version.split('.')[0])
-      expect(major < 7 ? atLeast(version, [3, 1, 4]) : atLeast(version, [11, 0, 1]), `${path}@${version}`).toBe(true)
+      expect(major < 7 ? atLeast(version, [3, 1, 4]) : atLeast(version, [11, 0, 21]), `${path}@${version}`).toBe(true)
     }
   })
 })
