@@ -65,12 +65,16 @@ npm audit
 
 PR validation runs the full development dependency audit and synthetic
 localhost-only denied-file checks. Security baseline tests inspect every
-lockfile copy of affected tools. Vite 7.3.7 and Vitest 4.1.12 contain supported
+lockfile copy of affected tools. Vite 7.3.8 and Vitest 4.1.12 contain supported
 security backports; no application/framework major migration is needed.
 
 ESLint 10 and typescript-eslint 8 currently request minimatch 10, which is
-still affected by GHSA-g3hv-75wg-m249. The three parent-scoped overrides use
-patched minimatch 11 (including ESLint's config-array dependency). Remove an
+still affected by GHSA-g3hv-75wg-m249. Later minimatch 11 releases through
+11.0.7 are affected by GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, and
+GHSA-hqmv-qgp3-jx75. The three parent-scoped overrides use patched minimatch
+11.0.21 (including ESLint's config-array dependency). ESLint also requests
+cross-spawn 7.0.6, so its override requires cross-spawn 7.1.2
+(GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f). Remove an
 override once that parent requests a patched version itself. The toolchain
 tests verify TS/TSX file discovery and that lint violations still fail.
 

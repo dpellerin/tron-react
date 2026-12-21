@@ -31,18 +31,19 @@
     "globals": "^16.5.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.72.1",
-    "vite": "^7.3.7",
+    "vite": "^7.3.8",
     "vitest": "~4.1.12"
   },
   "overrides": {
     "eslint": {
-      "minimatch": "^11.0.1"
+      "cross-spawn": "^7.1.2",
+      "minimatch": "^11.0.21"
     },
     "@eslint/config-array": {
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.21"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.21"
     }
   }
 }
